@@ -1,0 +1,26 @@
+# SynRepo episode manifests. Split hygiene (preregistered):
+#   seeds: train 0-3999 | scorer-train (val) 4000-4299 | test 5000-5399
+#   template families: "discount" + "safe_div" held out of TRAIN generation
+#     (they appear only in ood_test repos -> compositional generalization)
+#   operators: scorer-train excludes swap_call + inconsistent_pair; the test
+#     split uses ALL operators, so arm (e) is evaluated on held-out op classes
+generator:
+  holdout_families: [discount, safe_div]
+splits:
+  scorer_train:
+    seed_lo: 4000
+    seed_hi: 4300
+    per_repo: 2
+    ops: [flip_comparison, off_by_one, wrong_arith, mutate_return, remove_round,
+          wrong_default_get, delete_guard, drop_call, swap_def_params,
+          reorder_call_args, const_value, add_param_partial]
+  test:
+    seed_lo: 5000
+    seed_hi: 5400
+    per_repo: 2
+  ood_test:
+    seed_lo: 6000
+    seed_hi: 6100
+    per_repo: 2
+    generator_overrides:
+      holdout_families: []

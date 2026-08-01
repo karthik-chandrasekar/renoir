@@ -1,0 +1,27 @@
+{
+  "repos": 100,
+  "clean_fail": 0,
+  "not_killed": 40,
+  "no_mutation": 1,
+  "kept": 200,
+  "by_op": {
+    "swap_call": 8,
+    "inconsistent_pair": 29,
+    "mutate_return": 44,
+    "add_param_partial": 27,
+    "const_value": 24,
+    "delete_guard": 16,
+    "swap_def_params": 15,
+    "wrong_arith": 17,
+    "flip_comparison": 8,
+    "drop_call": 5,
+    "wrong_default_get": 2,
+    "reorder_call_args": 4,
+    "remove_round": 1
+  },
+  "by_failure": {
+    "assertion": 149,
+    "signature": 48,
+    "exception": 3
+  }
+}

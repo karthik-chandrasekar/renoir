@@ -1,0 +1,19 @@
+train:
+  family: bar
+  steps: 24000            # ~= 300M canvas+context tokens at bs8 x 1536
+  batch_size: 8
+  lr: 3.0e-4
+  shift: true
+  tokenizer: smollm2
+  train_seeds: [0, 4000]
+  tasks_per_repo: 6
+  out_dir: runs/bar
+  device: cuda
+backbone:
+  kind: smollm2
+  name_or_path: HuggingFaceTB/SmolLM2-135M
+generator:
+  holdout_families: [discount, safe_div]
+serialize:
+  max_len: 1536
+  gate_distance: 1

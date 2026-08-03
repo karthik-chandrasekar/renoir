@@ -12,6 +12,7 @@ train:
 backbone:
   kind: smollm2
   name_or_path: HuggingFaceTB/SmolLM2-135M
+  gradient_checkpointing: true
 generator:
   holdout_families: [discount, safe_div]
 serialize:

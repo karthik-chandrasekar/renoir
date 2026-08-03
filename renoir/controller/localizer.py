@@ -23,23 +23,24 @@ W_PRIMARY = {
     "ochiai": 3.0,
     "inv_call_dist": 1.5,
     "cov_fail_frac": 0.3,
+    "changed_last_round": -4.0,
 }
 
 # Failure-typed weight overrides (§3.5: evidence topology depends on failure
-# class). For signature-class failures the crash *site* is typically a stale
-# caller while the *cause* is the definition named in the TypeError message;
-# for wrong-value assertions there is no repo traceback, so spectra dominate.
+# class). changed_last_round < 0 is the loop-state exploration term: a block
+# that was edited and whose failures persist drops in rank next round, so
+# rounds explore the ranking instead of retrying identically.
 W_BY_CLASS = {
     "signature": {"name_in_exc_msg": 12.0, "deepest_frame": 1.5, "in_trace": 2.0,
                   "ochiai": 2.0, "inv_call_dist": 1.5, "import_error": 8.0,
-                  "cov_fail_frac": 0.3},
+                  "cov_fail_frac": 0.3, "changed_last_round": -4.0},
     "exception": {"name_in_exc_msg": 6.0, "deepest_frame": 6.0, "in_trace": 3.0,
                   "ochiai": 3.0, "inv_call_dist": 1.5, "import_error": 8.0,
-                  "cov_fail_frac": 0.3},
+                  "cov_fail_frac": 0.3, "changed_last_round": -4.0},
     "assertion": {"name_in_exc_msg": 4.0, "deepest_frame": 2.0, "in_trace": 2.0,
                   "ochiai": 4.0, "inv_call_dist": 2.0, "import_error": 8.0,
-                  "cov_fail_frac": 1.0},
-    "syntax": {"import_error": 12.0, "ochiai": 1.0},
+                  "cov_fail_frac": 1.0, "changed_last_round": -4.0},
+    "syntax": {"import_error": 12.0, "ochiai": 1.0, "changed_last_round": -4.0},
 }
 
 

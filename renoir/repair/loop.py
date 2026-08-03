@@ -181,7 +181,8 @@ def run_episode(ep: Episode, cfg: LoopConfig, model, tokenizer, *,
         while blocks:
             enc = serialize_task(graph, files, blocks, tokenizer, scfg,
                                  layout="ar" if plan.family == "ar"
-                                 else "diffusion", failure_text="")
+                                 else "diffusion", failure_text=None,
+                                 slack_override={b: 40 for b in blocks})
             if enc is not None:
                 break
             blocks = blocks[:-1]

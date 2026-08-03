@@ -49,6 +49,8 @@ class DecodeResult:
 
 
 def _masked_logits(model, ids_t, attn_mask, shift: bool):
+    if attn_mask is not None and attn_mask.device != ids_t.device:
+        attn_mask = attn_mask.to(ids_t.device)
     out = model(input_ids=ids_t, attention_mask=attn_mask)
     logits = out.logits[0]
     if shift:

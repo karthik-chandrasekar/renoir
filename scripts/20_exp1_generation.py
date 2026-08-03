@@ -33,7 +33,8 @@ def load_model(path, kind, tokenizer, device):
 def run_task(model, tokenizer, graph, files, targets, mode, attention_mode,
              scfg, steps, device, family):
     layout = "ar" if family == "bar" else "diffusion"
-    enc = serialize_task(graph, files, targets, tokenizer, scfg, layout=layout)
+    enc = serialize_task(graph, files, targets, tokenizer, scfg, layout=layout,
+                         slack_override={t: 40 for t in targets})
     if enc is None:
         return None, None
     if family == "bar":

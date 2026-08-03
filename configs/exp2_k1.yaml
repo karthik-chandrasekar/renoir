@@ -1,0 +1,16 @@
+tokenizer: smollm2
+episodes_test: data/episodes_test.jsonl
+episodes_train: data/episodes_scorer_train.jsonl
+scorer_kind: logreg
+models:
+  bsem: runs/bsem_s{seed}/final
+  bar:  runs/bar_s{seed}/final
+arms: [a_full, b_random, c_confidence, d_heuristic, e_learned, f_oracle, g_ar_heuristic]
+loop:
+  max_rounds: 4
+  k: 1
+  rho: 1.0
+  decode_steps: 16
+  decode_mode: joint
+  max_len: 1536
+  attention_mode: bsem

@@ -130,11 +130,18 @@ def evaluate_gates(agg: dict[str, dict]) -> dict:
             if x is None:
                 continue
             gap = (x - a) / (f - a) if (f - a) > 1e-9 else 0.0
-            beats_c = x > agg.get("c_confidence", {}).get("pass_at_budget", 1.1)
-            beats_g = x > agg.get("g_ar_heuristic", {}).get("pass_at_budget", 1.1)
+            c_val = agg.get("c_confidence", {}).get("pass_at_budget")
+            g_val = agg.get("g_ar_heuristic", {}).get("pass_at_budget")
+            beats_c = None if c_val is None else x > c_val
+            beats_g = None if g_val is None else x > g_val
+            clauses = [gap >= 0.5] + [v for v in (beats_c, beats_g)
+                                      if v is not None]
             out[f"G3_{arm}"] = {"gap_recovered": gap, "beats_c": beats_c,
                                 "beats_g": beats_g,
-                                "pass": gap >= 0.5 and beats_c and beats_g}
+                                "clauses_unevaluated": [n for n, v in
+                                    (("beats_c", beats_c), ("beats_g", beats_g))
+                                    if v is None],
+                                "pass": all(clauses)}
         out["G3_pass"] = any(v.get("pass") for k, v in out.items()
                              if k.startswith("G3_") and isinstance(v, dict))
     return out

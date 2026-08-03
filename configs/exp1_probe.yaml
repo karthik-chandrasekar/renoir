@@ -1,0 +1,8 @@
+tokenizer: smollm2
+decode_steps: 16
+seed_lo: 5000
+seed_hi: 5060
+generator: {holdout_families: [discount, safe_div]}
+serialize: {max_len: 1536, gate_distance: 1}
+models:
+  bsem: runs/bsem_s0/final

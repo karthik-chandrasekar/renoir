@@ -35,6 +35,7 @@ def sample_task(graph: RepoGraph, files: dict[str, str], rng: random.Random,
                 tcfg: TaskSampleConfig, scfg: SerializeConfig, tokenizer,
                 layout: str) -> tuple[TaskEncoding, str] | None:
     code = [n for n in graph.code_nodes() if n.kind in ("function", "method")]
+    consts = [n for n in graph.code_nodes() if n.kind == "const"]
     if not code:
         return None
     lvl = rng.choices(list(tcfg.level_weights),
@@ -50,7 +51,8 @@ def sample_task(graph: RepoGraph, files: dict[str, str], rng: random.Random,
         else:
             targets = list(rng.choice(sets))
     if lvl in ("L1", "L2"):
-        targets = [rng.choice(code).id]
+        pool = consts if (lvl == "L2" and consts and rng.random() < 0.15) else code
+        targets = [rng.choice(pool).id]
 
     work_files = files
     if rng.random() < tcfg.p_corrupt_context:
@@ -63,8 +65,9 @@ def sample_task(graph: RepoGraph, files: dict[str, str], rng: random.Random,
                 graph = g2
             else:
                 work_files = files
+    slack = {t: rng.randint(4, 48) for t in targets}
     enc = serialize_task(graph, work_files, targets, tokenizer, scfg,
-                         layout=layout)
+                         layout=layout, slack_override=slack)
     if enc is None:
         return None
     enc.meta["level"] = lvl
@@ -75,7 +78,9 @@ def iter_training_tasks(gen_cfg: GenConfig, seeds: list[int], tokenizer,
                         scfg: SerializeConfig, tcfg: TaskSampleConfig,
                         layout: str, tasks_per_repo: int = 6,
                         salt: str = "train"):
-    for seed in seeds:
+    for i, seed in enumerate(seeds):
+        if i % 250 == 0:
+            print(f'[pool] repo {i}/{len(seeds)}', flush=True)
         repo = generate_repo(gen_cfg, seed)
         graph = RepoGraph.from_files(repo.files)
         for k in range(tasks_per_repo):

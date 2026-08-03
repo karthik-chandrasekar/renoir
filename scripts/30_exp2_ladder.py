@@ -37,6 +37,8 @@ if __name__ == "__main__":
     def load(p):
         m = AutoModelForCausalLM.from_pretrained(p, attn_implementation="eager")
         m.to(device); m.eval(); return m
+    for k in cfg["models"]:
+        cfg["models"][k] = cfg["models"][k].format(seed=args.seed)
     m_sem = load(cfg["models"]["bsem"])
     m_ar = load(cfg["models"]["bar"]) if "bar" in cfg["models"] else None
 
